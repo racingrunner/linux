@@ -289,6 +289,8 @@ static int s2m_chgr_probe(struct platform_device *pdev)
 	if (ret)
 		return dev_err_probe(dev, ret, "failed to register extcon notifier\n");
 
+	schedule_work(&priv->extcon_work);
+
 	return 0;
 }
 
